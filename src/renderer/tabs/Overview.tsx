@@ -7,14 +7,14 @@ import {
 } from "recharts";
 import { ComposableMap, Geographies, Geography, ZoomableGroup } from "react-simple-maps";
 import { format, subMinutes } from "date-fns";
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+import topology from "world-atlas/countries-110m.json";
 import { useStore } from "../state/store";
 import { useShallow } from "zustand/shallow";
 import { StatCard } from "../components/StatCard";
 import { EventRow } from "../components/EventRow";
 import { invoke } from "../lib/api";
 import { cn } from "../lib/cn";
-
-const GEO_URL = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json";
 
 const NUMERIC_TO_A2: Record<number, string> = {
   4:"AF",8:"AL",12:"DZ",20:"AD",24:"AO",28:"AG",31:"AZ",32:"AR",36:"AU",
@@ -58,7 +58,7 @@ function CountryAttackMap({ countryCounts }: { countryCounts: Record<string, num
         style={{ width: "100%", height: "auto" }}
       >
         <ZoomableGroup zoom={1}>
-          <Geographies geography={GEO_URL}>
+          <Geographies geography={topology as any}>
             {({ geographies }) =>
               geographies.map((geo) => {
                 const a2 = NUMERIC_TO_A2[Number(geo.id)] ?? "";
