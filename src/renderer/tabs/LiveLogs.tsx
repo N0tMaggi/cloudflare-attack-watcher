@@ -30,7 +30,7 @@ export function LiveLogs() {
 
   React.useEffect(() => {
     if (paused) {
-      setFrozenEvents(events);
+      setFrozenEvents([...useStore.getState().events]);
     }
   }, [paused]);
 
@@ -70,6 +70,7 @@ export function LiveLogs() {
     getScrollElement: () => parentRef.current,
     estimateSize: () => 44,
     overscan: 10,
+    measureElement: (el) => el.getBoundingClientRect().height,
   });
 
   React.useEffect(() => {
@@ -167,6 +168,8 @@ export function LiveLogs() {
               return (
                 <div
                   key={payload.id}
+                  data-index={item.index}
+                  ref={rowVirtualizer.measureElement}
                   style={{
                     position: "absolute",
                     top: 0,

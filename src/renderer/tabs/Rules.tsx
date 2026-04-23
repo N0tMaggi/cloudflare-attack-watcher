@@ -1,6 +1,6 @@
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Plus, Pencil, Trash2, ToggleLeft, ListChecks, FlaskConical } from "lucide-react";
+import { Plus, Pencil, Trash2, ToggleLeft, ListChecks, FlaskConical, Bell, Volume2 } from "lucide-react";
 import { useStore } from "../state/store";
 import { useShallow } from "zustand/shallow";
 import { RuleEditor } from "../components/RuleEditor";
@@ -126,8 +126,16 @@ export function Rules() {
                       ))}
                     </td>
                     <td className="px-4 py-3 text-xs text-white/50">
-                      <div>{rule.actions.toast ? "🔔 Toast" : ""}</div>
-                      <div>{rule.actions.sound ? `🔊 ${rule.actions.sound}` : ""}</div>
+                      {rule.actions.toast && (
+                        <div className="flex items-center gap-1">
+                          <Bell className="h-3 w-3 shrink-0" /> Toast
+                        </div>
+                      )}
+                      {rule.actions.sound && (
+                        <div className="flex items-center gap-1 mt-0.5">
+                          <Volume2 className="h-3 w-3 shrink-0" /> {rule.actions.sound}
+                        </div>
+                      )}
                     </td>
                     <td className="px-4 py-3">
                       {testResults.has(rule.id) && (

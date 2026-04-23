@@ -38,3 +38,12 @@ jobs:
           generate_release_notes: true
           draft: false
           prerelease: ${{ contains(github.ref_name, '-') }}
+          body: |
+            ## Downloads
+
+            | File | Description |
+            |---|---|
+            | `Cloudflare Attack Watcher Setup *.exe` | NSIS installer — installs per-user, adds Start Menu shortcut |
+            | `Cloudflare Attack Watcher *.exe` | Portable — run directly, no install needed |
+
+            > **Windows SmartScreen:** the binary is unsigned. Click **More info → Run anyway** on first launch.
