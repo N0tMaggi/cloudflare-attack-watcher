@@ -1,0 +1,70 @@
+[
+  {
+    "event": {
+      "zoneId": "zone1",
+      "zoneName": "example.com",
+      "action": "block",
+      "source": "waf",
+      "clientIp": "1.2.3.4",
+      "country": "CN",
+      "ruleId": "rule-sqli-001",
+      "ruleMessage": "SQLi attempt detected",
+      "rayId": "ray001",
+      "occurredAt": "2024-01-01T00:00:00.000Z",
+      "raw": {}
+    },
+    "matchedRules": [],
+    "id": "fixture-1"
+  },
+  {
+    "event": {
+      "zoneId": "zone1",
+      "zoneName": "example.com",
+      "action": "managed_challenge",
+      "source": "botManagement",
+      "clientIp": "5.6.7.8",
+      "country": "US",
+      "ruleId": "rule-bot-001",
+      "ruleMessage": "Bot fingerprint match",
+      "rayId": "ray002",
+      "occurredAt": "2024-01-01T00:01:00.000Z",
+      "raw": {}
+    },
+    "matchedRules": [],
+    "id": "fixture-2"
+  },
+  {
+    "event": {
+      "zoneId": "zone2",
+      "zoneName": "api.example.com",
+      "action": "block",
+      "source": "waf",
+      "clientIp": "9.10.11.12",
+      "country": "RU",
+      "ruleId": "rule-xss-001",
+      "ruleMessage": "XSS attempt",
+      "rayId": "ray003",
+      "occurredAt": "2024-01-01T00:02:00.000Z",
+      "raw": {}
+    },
+    "matchedRules": [],
+    "id": "fixture-3"
+  },
+  {
+    "event": {
+      "zoneId": "zone1",
+      "zoneName": "example.com",
+      "action": "allow",
+      "source": "waf",
+      "clientIp": "13.14.15.16",
+      "country": "DE",
+      "ruleId": "",
+      "ruleMessage": "",
+      "rayId": "ray004",
+      "occurredAt": "2024-01-01T00:03:00.000Z",
+      "raw": {}
+    },
+    "matchedRules": [],
+    "id": "fixture-4"
+  }
+]

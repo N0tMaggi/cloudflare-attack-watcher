@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+
+# Build outputs (Vite / electron-vite)
+out/
+
+# Packaged installers and unpacked app
+dist/
+dist*/
+release/
+
+# electron-builder cache (handled locally)
+.electron-builder.env
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+logs/
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.vscode/settings.json
+.idea/
+*.suo
+*.user
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Claude Code config
+.claude/
+CLAUDE.md
+
+# Test coverage
+coverage/
